@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <button id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+
+  <main class="dashboard-grid">
+
+    <!-- Greeting / Clock Panel -->
+    <section id="greeting-panel" class="panel">
+      <h1 id="greeting-text"></h1>
+      <p  id="clock-time"></p>
+      <p  id="clock-date"></p>
+      <div class="name-form">
+        <input id="name-input" type="text" maxlength="50" placeholder="Your name" aria-label="Your display name">
+        <button id="name-save-btn" aria-label="Save display name">Save</button>
+        <span  id="name-error" class="error-msg" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- Focus Timer Panel -->
+    <section id="timer-panel" class="panel">
+      <div id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start-btn" aria-label="Start timer">Start</button>
+        <button id="timer-stop-btn" aria-label="Pause timer">Pause</button>
+        <button id="timer-reset-btn" aria-label="Reset timer">Reset</button>
+      </div>
+      <div id="timer-complete-msg" class="hidden">Session complete!</div>
+      <div class="timer-config">
+        <label for="timer-duration-input">Duration (min):</label>
+        <input id="timer-duration-input" type="number" min="1" max="60" value="25" aria-label="Timer duration in minutes">
+        <button id="timer-duration-save-btn" aria-label="Set timer duration">Set</button>
+        <span  id="timer-duration-error" class="error-msg" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- To-Do List Panel -->
+    <section id="todo-panel" class="panel">
+      <div class="todo-add-form">
+        <input id="task-input" type="text" maxlength="200" placeholder="New task…" aria-label="New task title">
+        <button id="task-add-btn" aria-label="Add task">Add</button>
+        <span  id="task-add-error" class="error-msg" aria-live="polite"></span>
+      </div>
+      <div class="sort-controls">
+        <select id="sort-select" aria-label="Sort tasks by">
+          <option value="default">Default (newest first)</option>
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
+          <option value="incomplete">Incomplete First</option>
+          <option value="complete">Complete First</option>
+        </select>
+      </div>
+      <ul id="task-list" aria-label="Task list"></ul>
+      <p id="task-empty-msg" class="hidden">No tasks yet. Add one above!</p>
+    </section>
+
+    <!-- Quick Links Panel -->
+    <section id="links-panel" class="panel">
+      <div class="link-add-form">
+        <input id="link-label-input" type="text"  maxlength="50"  placeholder="Label" aria-label="Link label">
+        <input id="link-url-input"   type="url"   placeholder="https://…" aria-label="Link URL">
+        <button id="link-add-btn" aria-label="Add quick link">Add Link</button>
+        <span  id="link-add-error" class="error-msg" aria-live="polite"></span>
+      </div>
+      <div id="links-container" aria-label="Quick links"></div>
+    </section>
+
+  </main>
+
+</body>
+</html>
